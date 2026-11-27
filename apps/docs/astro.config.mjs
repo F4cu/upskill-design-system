@@ -51,7 +51,7 @@ export default defineConfig({
       ],
       sidebar: [
         { label: "Start here", link: "/start-here/" },
-        { label: "Reference", items: referencePages },
+        { label: "Reference", collapsed: true, items: referencePages },
         { label: "Components", items: componentPages },
         { label: "Decision records", collapsed: true, items: decisionPages },
       ],
