@@ -133,7 +133,7 @@ Seven of ten moments have run on a real task and met their success signal:
 - **Extract learnings** — piloted on Accordion (PR #10); routing widened in the 2026-07-08 audit to layout/composition and token findings plus an `--all` consolidation step.
 - **Docs sync** — `docs-check.js` CI gate + inaugural run (PR #36), fixed real drift in 6 of 9 `docs/*.md` pages.
 
-**Audit follow-through (2026-07-08):** `model:`/`allowed-tools:` frontmatter added to all 10 commands, paired with a read-only `adversarial-reviewer` subagent definition; ADR-016 recorded (layout-output review path: PR + in-session `/code-review` by default, opt-in adversarial pass for full route pages); per-run telemetry now survives past `runs/` via a committed `.claude/handoff/run-ledger.json` (`handoff:tidy`).
+**Audit follow-through (2026-07-08):** `model:`/`allowed-tools:` frontmatter added to all 10 commands, paired with a read-only `adversarial-reviewer` subagent definition; ADR-016 recorded (layout-output review path: PR + in-session `/code-review` by default, opt-in adversarial pass for full route pages); per-run telemetry now survives past `runs/` via a committed `.claude/run-ledger.json` (`handoff:tidy`).
 
 **Since audited:** `scripts/token-deprecation-mirror.js` mirrors Airtable governance into DTCG `$deprecated` on token leaves (committed source becomes the durable record; Airtable stays the UI), CI-gated via `tokens:deprecations:check` (ADR-002 amendment, 2026-07-13).
 

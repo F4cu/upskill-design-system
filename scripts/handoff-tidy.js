@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dirname, "..");
 const HANDOFF_DIR = path.resolve(ROOT, ".claude/handoff");
 const ARCHIVE_DIR = path.join(HANDOFF_DIR, "archive");
 const RUNS_DIR = path.join(HANDOFF_DIR, "runs");
-const LEDGER_PATH = path.join(HANDOFF_DIR, "run-ledger.json");
+const LEDGER_PATH = path.resolve(ROOT, ".claude/run-ledger.json");
 const COMPONENTS_DIR = path.resolve(ROOT, "packages/components/src/components");
 
 const ARCHIVABLE_STATUSES = new Set(["done", "superseded"]);

@@ -86,7 +86,7 @@ its behavioral a11y test asserts the full Accordion/Disclosure contract and pass
 
 The promotion condition was met and then some: `Accordion` shipped through the loop on 2026-07-09
 with its behavioral a11y contract asserted, and the committed run ledger
-(`.claude/handoff/run-ledger.json`) now records 12 completed runs across the component set.
+(`.claude/run-ledger.json`) now records 12 completed runs across the component set.
 Downstream docs (`docs/06-agentic-moments.md`, `docs/11-self-improving-loops.md`) have treated the
 loop as settled fact since; this amendment closes the loop on the ADR's own status so the citation
 trail no longer dead-ends on `proposed`. No change to the decision or its binding rules.

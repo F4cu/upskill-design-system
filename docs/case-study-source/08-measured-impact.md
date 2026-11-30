@@ -293,7 +293,7 @@ Keeping the gaps on the record is the same discipline as keeping the ledger:
 - `packages/tokens/{figma-variables,token-usage,airtable-governance}.json`, `.claude/{component-patterns,component-pipeline,component-review-state}.json`, `.claude/STATUS_QUO.md` (sizes)
 - `.claude/commands/*.md`, `.claude/skills/*` (snapshot consumption grep)
 - `.github/workflows/*.yml` (all 7, read in full), `scripts/`, `package.json`
-- `.claude/handoff/run-ledger.json` (12 entries, recomputed)
+- `.claude/run-ledger.json` (12 entries, recomputed)
 - `scripts/pattern-accuracy-harness/results.md`, `docs/decisions/013-cross-component-pattern-schema.md` (+ amendment)
 - `scripts/harness-ablation/results.md`, `scripts/harness-ablation/results/visual-rating.json`, per-run `.run.json`/`.review.json` (gitignored `.runs/`), `.claude/handoff/archive/2026-10-07-harness-ablation-eval.handoff.md` (scope, pre-registration, every scorer fix)
 - `.claude/handoff/archive/2026-10-12-figma-fidelity-measurements.handoff.md` (pre-registration, run log, per-set results, traced causes), checker reads/scores and visual pairs under the gitignored `.claude/handoff/runs/figma-fidelity/`, issues #146 and #147

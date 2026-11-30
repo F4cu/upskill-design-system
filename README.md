@@ -38,7 +38,7 @@ Agent involvement is limited to **ten developer-triggered moments** — Figma va
 
 ## Observability
 
-`npm run sense` (and `npm run sense:component <Name>`) aggregate the committed frozen-memory files into `.claude/STATUS_QUO.md`; `npm run status` / `status:board` / `status:component -- <Name>` render those snapshots as terminal views; `.claude/handoff/run-ledger.json` is the append-only ledger of per-run review telemetry. The same data also drives the [Pipeline Health Dashboard](apps/showcase) (`/dashboard`, `/pipeline`) in the public showcase. Full command reference: [CLI reference](docs/07-cli-reference.md).
+`npm run sense` (and `npm run sense:component <Name>`) aggregate the committed frozen-memory files into `.claude/STATUS_QUO.md`; `npm run status` / `status:board` / `status:component -- <Name>` render those snapshots as terminal views; `.claude/run-ledger.json` is the append-only ledger of per-run review telemetry. The same data also drives the [Pipeline Health Dashboard](apps/showcase) (`/dashboard`, `/pipeline`) in the public showcase. Full command reference: [CLI reference](docs/07-cli-reference.md).
 
 ## Getting started
 

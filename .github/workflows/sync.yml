@@ -9,7 +9,7 @@ on:
       # any component source change can move the derived snapshots
       # (token-usage.json, component-pipeline.json, STATUS_QUO.md)
       - "packages/components/src/**"
-      - ".claude/handoff/**"
+      - ".claude/run-ledger.json"
       - ".claude/component-signoff.json"
 
 concurrency:

@@ -4,7 +4,7 @@ title: "ADR-015 — Handoff artifact lifecycle convention"
 # ADR-015 — Handoff artifact lifecycle convention
 
 **Date:** 2026-07-08
-**Amended:** 2026-07-10
+**Amended:** 2026-11-30
 **Status:** `accepted`
 
 ## Context
@@ -99,3 +99,31 @@ local file exists — acceptable, since that state is transient mid-loop.
 Rejected: committing the per-run JSON wholesale (repo churn the ledger was
 designed to summarize); extending `run-ledger.json` (append-only run telemetry,
 a different axis from current-review state).
+
+## Amendment — 2026-11-30: handoffs are local-only
+
+The maintainer decided not to publish handoffs, including as case-study material:
+they are working notes, and the repo is public. This reverses the Context's
+"durable handoffs belong in a committed repo path". The whole `.claude/handoff/`
+directory is now gitignored, both in this repo's `.gitignore` and in the
+maintainer's global git ignore (`**/.claude/handoff/`), and its tracked files were
+removed from the index (`git rm -r --cached`). The files stay on disk, and the
+frontmatter, archive and `index.json` conventions above still apply, locally.
+
+The run ledger is the one committed artifact that lived in the folder. A `!`
+negation can't re-include a file inside an ignored directory, so the ledger moved
+to `.claude/run-ledger.json`; `scripts/handoff-tidy.js` (`LEDGER_PATH`) and the
+`sync.yml` path trigger follow it. Everything else is unchanged: the ledger is
+still committed and append-only, and `.claude/component-review-state.json` (the
+amendment above) was already outside the folder.
+
+Consequences:
+
+- The cross-machine durability the original decision wanted is given up. A handoff
+  exists only on the machine that wrote it.
+- Untracking hides nothing already pushed: earlier versions of every handoff stay
+  in git history. Rewriting history was rejected (a force-push to a public repo,
+  for notes that are not secrets).
+- Tracked files that link to a handoff now point at a path the public repo no
+  longer has. They are left as they are, as historical references, rather than
+  rewritten: `.claude/commands/add-component.md`, `ROADMAP.md`, `apps/showcase/scripts/copy-pipeline-data.js`, `apps/showcase/src/pages/Dashboard.tsx`, `apps/showcase/src/pages/Pipeline.tsx`, `docs/13-writing-contract-files.md`, `docs/case-study-source/08-measured-impact.md`, `docs/case-study-source/09-maintainer-observability.md`, `docs/case-study-source/11-governance-decision-eval.md`, `docs/case-study-source/12-harness-ablation-learnings.md`, `docs/case-study-source/13-spec-architecture.md`, `docs/case-study-source/14-code-to-figma-mirror.md`, `docs/decisions/016-layout-output-review-path.md`, `docs/decisions/026-component-prop-vocabulary.md`, `docs/decisions/027-component-spec-file.md`, `docs/decisions/029-tiered-context-architecture.md`, `docs/decisions/030-spec-renderers.md`, `scripts/harness-ablation/prepare.js`, `scripts/harness-ablation/report.js`, `scripts/harness-ablation/results.md`, `scripts/harness-ablation/run.js`, `scripts/harness-ablation/score.js`, `scripts/pattern-accuracy-harness/decision.js`, `scripts/validate-layout.js`.

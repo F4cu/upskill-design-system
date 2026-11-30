@@ -16,10 +16,10 @@ design.json
 .astro/
 storybook-static
 
-# Handoff docs (active + archive) are committed — durable across sessions/machines.
-# Per-run component-loop artifacts are regenerable (npm run sense:component) and
-# consumed by /extract-learnings — ignored.
-.claude/handoff/runs/
+# Handoffs are local-only (ADR-015 amendment 2026-11-30): the whole directory is
+# ignored, here and by the maintainer's global git ignore. The run ledger lives at
+# .claude/run-ledger.json, outside it, so it stays committed.
+.claude/handoff/
 # QA scratch (screenshots, ad-hoc drivers) — declared ephemeral.
 .claude/qa/
 .claude/scheduled_tasks.lock

@@ -57,7 +57,7 @@ It would overstate the case to call everything automatic in this system a "learn
 
 - `.claude/agents/docs-scribe.md`, `docs/decisions/018-docs-scribe-critic-stage.md` (+ amendment)
 - `scripts/pattern-accuracy-harness/run.js`, `scripts/pattern-accuracy-harness/score.js`, `docs/decisions/013-cross-component-pattern-schema.md` (+ amendment)
-- `.claude/handoff/run-ledger.json`, `scripts/handoff-tidy.js`
+- `.claude/run-ledger.json`, `scripts/handoff-tidy.js`
 - `scripts/a11y-backlog.json`, `scripts/token-contrast-waivers.json`, `docs/decisions/008-behavioral-a11y-tier.md`
 - `docs/decisions/017-claude-md-context-budget.md`, `docs/decisions/019-screenshot-baseline-visual-regression.md`
 - `docs/11-self-improving-loops.md` (the reference-page counterpart to this draft)

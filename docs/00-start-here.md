@@ -143,7 +143,7 @@ Where a page on this site describes something the showcase demonstrates live, it
 | `npm run status:board` | "Every component's stage and review checklist (visual/code/learnings) in one table." | Terminal, no args. |
 | `npm run status:component <Name>` | "Where does this one component stand, and what's the next step?" | `npm run status:component -- <Name>`. |
 | The pipeline dashboard | "The same state, visually, as a maintainer-facing dashboard" — component lifecycle (both axes), token governance backlog, Figma drift, open issues, and a DAG of the pipeline itself. | `npm run pipeline-dashboard`, or the showcase's `/dashboard` and `/pipeline` pages. |
-| `.claude/handoff/run-ledger.json` | "How has the adversarial-review stage actually performed, run over run?" — the committed, append-only per-run review telemetry ledger. | Read the file directly; entries are promoted into it by `npm run handoff:tidy`. |
+| `.claude/run-ledger.json` | "How has the adversarial-review stage actually performed, run over run?" — the committed, append-only per-run review telemetry ledger. | Read the file directly; entries are promoted into it by `npm run handoff:tidy`. |
 
 ## How to read this site
 
