@@ -21,6 +21,9 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
+    # Airtable push steps are opt-in (repo variable AIRTABLE_SYNC=on): the
+    # Airtable plan's monthly API quota ran out, and the snapshot refresh below
+    # must not depend on it. Push locally with `npm run airtable:sync:all` when needed.
     steps:
       - uses: actions/checkout@v4
 
@@ -29,18 +32,21 @@ jobs:
           node-version: 22
 
       - name: Sync primitive tokens to Airtable
+        if: vars.AIRTABLE_SYNC == 'on'
         run: node scripts/airtable-sync.js push:primitives
         env:
           AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
 
       - name: Sync semantic tokens to Airtable
+        if: vars.AIRTABLE_SYNC == 'on'
         run: node scripts/airtable-sync.js push:semantic
         env:
           AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
           AIRTABLE_BASE_ID: ${{ secrets.AIRTABLE_BASE_ID }}
 
       - name: Sync device tokens to Airtable
+        if: vars.AIRTABLE_SYNC == 'on'
         run: node scripts/airtable-sync.js push:device
         env:
           AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}
@@ -53,6 +59,7 @@ jobs:
         run: node scripts/sense.js
 
       - name: Sync component metadata to Airtable
+        if: vars.AIRTABLE_SYNC == 'on'
         run: node scripts/airtable-sync.js push:components
         env:
           AIRTABLE_API_KEY: ${{ secrets.AIRTABLE_API_KEY }}

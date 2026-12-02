@@ -47,9 +47,9 @@ The decision records in `docs/decisions/` follow the same discipline as the data
 
 ## How it works, concretely
 
-**Code → Airtable** (push, automated on merge): `scripts/airtable-sync.js` upserts primitives, semantic, and device tokens to three tables via direct REST, and pushes component `Maturity` plus the derived `Implementation` stage. Runs in CI via `.github/workflows/sync.yml` (the post-merge sync, which also recommits the refreshed frozen snapshots); locally via the `airtable:push:*` / `airtable:sync:*` scripts. Requires `AIRTABLE_API_KEY` in the environment (a `.env` file locally, a repository secret in CI — never committed).
+**Code → Airtable** (push, on demand): `scripts/airtable-sync.js` upserts primitives, semantic, and device tokens to three tables via direct REST, and pushes component `Maturity` plus the derived `Implementation` stage. The post-merge sync (`.github/workflows/sync.yml`) always recommits the refreshed frozen snapshots, but runs the Airtable push steps only when the repository variable `AIRTABLE_SYNC` is `on` (off since 2026-12-02 to stay inside Airtable's monthly API quota, [ADR-010](decisions/010-component-lifecycle-two-axes.md) amendment); locally via the `airtable:push:*` / `airtable:sync:*` scripts. Requires `AIRTABLE_API_KEY` in the environment (a `.env` file locally, a repository secret in CI — never committed).
 
-**Airtable → code** (pull, automated weekly): `.github/workflows/airtable-pull.yml` runs the pull every Monday (plus on demand via `workflow_dispatch`) and commits the snapshots if they changed — the formerly remaining Phase 6 item. Run it manually when you need fresh governance state *now*, e.g. right before deprecation work:
+**Airtable → code** (pull, on demand): `.github/workflows/airtable-pull.yml` has a Monday cron but is disabled in GitHub since 2026-12-02 (same quota reason); dispatch it manually or re-enable it with `gh workflow enable`. Run the pull locally when you need fresh governance state *now*, e.g. right before deprecation work:
 
 ```bash
 npm run airtable:pull:governance
@@ -124,8 +124,8 @@ This runs `scripts/airtable-setup-governance.js`, which is idempotent — it lis
 flowchart LR
     R[Repo: committed tokens,<br/>component metadata,<br/>handoff artifacts]
     A[(Airtable<br/>3 token tables + Components)]
-    R -->|"on merge — sync.yml<br/>airtable-sync.js: tokens, Maturity,<br/>derived Implementation<br/>guard: never overwrite done/todo"| A
-    A -->|"weekly cron + manual — airtable-pull.yml<br/>airtable:pull:governance"| G[airtable-governance.json<br/>component-signoff.json]
+    R -->|"on demand — sync.yml (AIRTABLE_SYNC=on)<br/>airtable-sync.js: tokens, Maturity,<br/>derived Implementation<br/>guard: never overwrite done/todo"| A
+    A -->|"manual — airtable-pull.yml<br/>airtable:pull:governance"| G[airtable-governance.json<br/>component-signoff.json]
     G --> R
 ```
 

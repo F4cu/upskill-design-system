@@ -4,7 +4,7 @@ title: "ADR-010 — Component lifecycle: two axes (maturity vs implementation)"
 # ADR-010 — Component lifecycle: two axes (maturity vs implementation)
 
 **Date:** 2026-06-25
-**Amended:** 2026-07-13
+**Amended:** 2026-07-13, 2026-12-02
 **Status:** `accepted`
 
 Related: ADR-001 (component metadata schema), ADR-002 (three-layer token model — Airtable governance direction), ADR-007 (verified component loop), ADR-008 (behavioral a11y tier).
@@ -77,3 +77,13 @@ Unchanged by design: the ownership split, both safety rules, the flow diagram di
 The 2026-07-12 names didn't survive first contact with the status board: `adversarial` describes the reviewer's posture (agent jargon) and `in-session` describes a mechanism — neither tells someone unfamiliar with the repo what they're choosing between. Renamed to plain review-tier words: `adversarial` → **`full`** (`/review-component` — fresh adversarial subagent + learnings loop) and `in-session` → **`standard`** (`/code-review` on the diff — no subagent, no learnings step). Note `full` thereby returns to its original pre-2026-07-12 meaning; it has always denoted the subagent path. "Adversarial subagent" survives everywhere as the *description* of what the full path spawns — only the stored path value and its prose references changed.
 
 `sense.js`'s `LEGACY_PATHS` now normalizes `adversarial`, `in-session`, and the original `lighter` on read, so old local `runs/` artifacts cannot reintroduce any prior vocabulary. Everything else in the 2026-07-12 amendment stands.
+
+## Amendment — 2026-12-02: Airtable sync is on demand, not automatic
+
+The Airtable workspace hit its monthly API request limit (`429 PUBLIC_API_BILLING_LIMIT_EXCEEDED`) on 2026-11-30. Every push to `main` touching tokens or components re-upserted every token and component record, and the weekly pull added more calls, so automatic sync used up the quota. The failing first step also stopped `sync.yml` from recommitting the frozen snapshots.
+
+- `sync.yml`'s four Airtable push steps run only when the repository variable `AIRTABLE_SYNC` is `on`. The snapshot refresh (`token-usage.js`, `sense.js`, recommit) always runs.
+- `airtable-pull.yml` is disabled in GitHub (`gh workflow disable`); it can still be dispatched manually.
+- Push and pull run on demand: `npm run airtable:sync:all` and `npm run airtable:pull:governance`. Re-enable with `gh variable set AIRTABLE_SYNC --body on` and `gh workflow enable "Pull Airtable governance"`.
+
+Consequence: Airtable is a stale mirror between manual syncs, and `component-signoff.json` only picks up human `done`/`todo` changes when the pull is run. The ownership split and guards above are unchanged.
