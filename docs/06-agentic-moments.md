@@ -6,6 +6,7 @@ sources:
   - docs/decisions/007-verified-component-loop.md
   - docs/decisions/016-layout-output-review-path.md
   - scripts/docs-check.js
+# clock reset 2026-12-02: ADR-007 amendment text moved the run ledger to .claude/run-ledger.json (ADR-015 amendment); this page names the ledger without a path, still accurate. Case-study note no longer cites ROADMAP.md
   - scripts/sense.js
   - scripts/sense-component.js
   - .claude/agents/docs-scribe.md
@@ -136,7 +137,7 @@ flowchart LR
     classDef command fill:#fff,stroke:#333,stroke-width:1px
 ```
 
-A full worked example of this loop running on a real component is documented in **[The Add-Component Loop — Accordion Case Study](add-component-loop-case-study.html)**, a standalone HTML artifact. It records, among other things, a real ARIA dead-reference bug (`aria-controls` pointing at a non-existent id) that the adversarial reviewer caught and the deterministic gate could not have. Note: `ROADMAP.md` flags that this write-up may be stale relative to the loop's current shape — the stages above (per ADR-007 and its amendment) are authoritative where they differ.
+A full worked example of this loop running on a real component is documented in **[The Add-Component Loop — Accordion Case Study](add-component-loop-case-study.html)**, a standalone HTML artifact. It records, among other things, a real ARIA dead-reference bug (`aria-controls` pointing at a non-existent id) that the adversarial reviewer caught and the deterministic gate could not have. Note: this write-up predates the visual checkpoint and the `/review-component` split, so it may be stale relative to the loop's current shape — the stages above (per ADR-007 and its amendment) are authoritative where they differ.
 
 ## Related
 

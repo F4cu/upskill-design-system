@@ -4,6 +4,8 @@ sources:
   - docs/decisions/*.md
   - .claude/commands/*.md
   - ROADMAP.md
+# clock reset 2026-12-02: ROADMAP.md reshaped to Now/Next/Ideas/Done, phase history moved to docs/case-study-source/phase-history.md; add-component.md's Phase 9 pointer follows it; this page lists no phase status, still accurate
+# clock reset 2026-12-02: ADR-010 amendment makes Airtable sync opt-in; this page describes no sync trigger, still accurate
 # clock reset 2026-07-09: ADR-018 amendment adds undefined-prerequisite rubric detail; this page doesn't describe the scribe rubric, still accurate
 # clock reset 2026-07-10: four commands gain deterministic-gate steps; this page describes no per-command steps, still accurate
 # clock reset 2026-07-10: /extract-learnings gains a handoff:tidy close-out step; this page doesn't describe per-moment steps, still accurate

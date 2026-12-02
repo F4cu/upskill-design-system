@@ -2,7 +2,7 @@ name: Pull Airtable governance
 
 # Weekly refresh of the frozen Airtable mirrors (governance state + component
 # sign-off), so deprecation work and sense.js read recent human decisions
-# without anyone remembering to run the pull manually (ROADMAP :66).
+# without anyone remembering to run the pull manually (phase history, Phase 6).
 on:
   workflow_dispatch:
   schedule:

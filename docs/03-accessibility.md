@@ -8,6 +8,7 @@ sources:
   - docs/decisions/008-behavioral-a11y-tier.md
   - docs/decisions/007-verified-component-loop.md
   - .github/workflows/tokens-check.yml
+# clock reset 2026-12-02: ADR-007 amendment text moved the run ledger to .claude/run-ledger.json (ADR-015 amendment); this page cites no ledger path, still accurate
 # clock reset 2026-07-10: tokens-check.yml gains concurrency + PR-only trigger + npm ci base build; contrast gate still runs on every token PR, page still accurate
 # clock reset 2026-07-12: ADR-007 gains a renamed-review-path parenthetical (#64 docs sweep); this page uses no review-path vocabulary, still accurate
 # clock reset 2026-07-13: #70 adds a deprecation-sync check step to tokens-check.yml; the contrast gate this page describes is unchanged, still accurate

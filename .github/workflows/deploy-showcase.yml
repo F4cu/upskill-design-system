@@ -2,7 +2,7 @@ name: Deploy showcase
 
 # Publishes the showcase app to GitHub Pages
 # (https://f4cu.github.io/upskill-design-system/) on every merge to main
-# that touches it. ROADMAP :143; Pages replaces the earlier Vercel plan.
+# that touches it. Phase history, Phase 11; Pages replaces the earlier Vercel plan.
 on:
   workflow_dispatch:
   push:

@@ -4,6 +4,7 @@ sources:
   - .claude/commands/*.md
   - packages/*/AGENTS.md
   - .claude/agents/adversarial-reviewer.md
+# clock reset 2026-12-02: add-component.md's Phase 9 pointer now names phase-history.md instead of ROADMAP; this page defines no phase terms, still accurate
   - scripts/sense.js
   - packages/components/component.usage.schema.json
   - docs/decisions/007-verified-component-loop.md

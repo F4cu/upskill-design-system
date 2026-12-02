@@ -29,7 +29,7 @@ The answer turns out to be the same file set read three different ways: no new s
 
 ## The Pipeline Health Dashboard — a shareable web view
 
-`apps/showcase/src/pages/Dashboard.tsx` (route `/dashboard`, live at https://f4cu.github.io/upskill-design-system/) is the same underlying state made presentable to someone who isn't going to run a CLI — an interviewer, a hiring manager, anyone the maintainer wants to hand a URL to instead of a terminal session. ROADMAP.md's Phase 11 section frames it exactly this way: "a health dashboard exposing the frozen-memory snapshots a maintainer would actually watch," built "because nothing outside Storybook makes it visible."
+`apps/showcase/src/pages/Dashboard.tsx` (route `/dashboard`, live at https://f4cu.github.io/upskill-design-system/) is the same underlying state made presentable to someone who isn't going to run a CLI — an interviewer, a hiring manager, anyone the maintainer wants to hand a URL to instead of a terminal session. The Phase 11 section of the phase history (`phase-history.md`, formerly `ROADMAP.md`) frames it exactly this way: "a health dashboard exposing the frozen-memory snapshots a maintainer would actually watch," built "because nothing outside Storybook makes it visible."
 
 The page is a straightforward composition of the same fixed component set the rest of the system uses (`Box`, `Stack`, `Card`, `Badge`, `Heading`) plus two small chart primitives (`PipelineDag`, `SplitChart`), reading from `dashboardData.ts` — which itself imports directly from committed JSON: `component-pipeline.json`, `airtable-governance.json`, `token-usage.json`, `figma-variables.json`, and `pipeline-status.json` (CI conclusions and open GitHub issues, captured pre-deploy by a `gh`-backed script, joined at build time only). The standalone `/pipeline` route (`Pipeline.tsx`) reuses the same `PipelineDag` component as a hero, on its own.
 
@@ -53,6 +53,6 @@ The frozen-snapshot mechanism was justified in [the measured-impact section](08-
 - `scripts/status.js`, `package.json` (`status`, `status:board`, `status:component` entries)
 - `.claude/STATUS_QUO.md`, `scripts/sense.js`
 - `docs/decisions/019-screenshot-baseline-visual-regression.md`, `npm run screenshot:check`
-- `ROADMAP.md` — Phase 11 section ("Pivot — Case-study visibility" and "Pipeline Health Dashboard")
+- `docs/case-study-source/phase-history.md` (formerly `ROADMAP.md`) — Phase 11 section ("Pivot — Case-study visibility" and "Pipeline Health Dashboard")
 - `.claude/handoff/archive/pipeline-dashboard.handoff.md`
 - [The numbers](08-measured-impact.md) — frozen-snapshot economics cited above, not repeated
