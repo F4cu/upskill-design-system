@@ -10,7 +10,7 @@ Paused.
 
 ## Next
 
-1. Decide: finish 5e (`Table`, `Alert`, `Pagination`, ADR-031), close the Phase 7/11 leftovers (see Ideas), or pivot.
+1. Decide: finish the Phase 5e components (`Table`, `Alert`, `Pagination`; ADR-031), close the Phase 7/11 leftovers (see Ideas), or pivot.
 2. Figma follow-ups in the active local handoffs: `2026-10-13-figma-fidelity-follow-ups`, `2026-11-19-figma-parity-plugin`.
 
 ## Ideas
