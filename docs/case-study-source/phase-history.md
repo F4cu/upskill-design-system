@@ -1,5 +1,7 @@
 # UpSkill Design System — Roadmap
 
+> **Frozen history.** Moved from `ROADMAP.md` on 2026-12-02 and frozen as of that date; some lines were already stale then. Current status: `ROADMAP.md`.
+
 Progress tracker. `[x]` done · `[-]` in progress · `[ ]` not started. Each phase is sized for 1–2 focused sessions and ends with an exit condition — don't start the next phase until the current one meets it. Commit-level detail lives in `git log`; rationale and history live in ADRs and `.claude/handoff/archive/` — this file tracks *what shipped, per phase*, as concisely as possible.
 
 See `README.md` for what "lite-agentic" means and `docs/00-start-here.md` / `docs/06-agentic-moments.md` for the full concept and the ten agentic moments.
